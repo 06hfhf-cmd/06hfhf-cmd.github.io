@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>f-hy.net</title>
+<meta name="description" content="f-hy.net">
+<style>
+  :root {
+    --bg1: #ffe9f0;
+    --bg2: #e6f4ff;
+    --ink: #5a4a5e;
+    --pink: #ff9eb8;
+    --mint: #9fe3cf;
+    --yellow: #ffe08a;
+    --blue: #a9d4ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, var(--bg1) 0%, #fff6e9 50%, var(--bg2) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ふわふわ浮かぶ水玉 */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .55;
+    animation: float 14s ease-in-out infinite;
+  }
+  .b1 { width: 120px; height: 120px; background: var(--pink);   top: 8%;  left: 6%;  animation-delay: 0s; }
+  .b2 { width: 70px;  height: 70px;  background: var(--mint);   top: 70%; left: 10%; animation-delay: -3s; }
+  .b3 { width: 160px; height: 160px; background: var(--blue);   top: 60%; right: 6%; animation-delay: -6s; }
+  .b4 { width: 50px;  height: 50px;  background: var(--yellow); top: 14%; right: 18%; animation-delay: -9s; }
+  .b5 { width: 34px;  height: 34px;  background: var(--pink);   top: 82%; right: 34%; animation-delay: -2s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(14px, -22px) scale(1.05); }
+    66%      { transform: translate(-12px, 10px) scale(.96); }
+  }
+
+  /* きらきら */
+  .star {
+    position: absolute;
+    color: #ffc94d;
+    font-size: 20px;
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  .s1 { top: 22%; left: 24%; }
+  .s2 { top: 30%; right: 26%; animation-delay: -1s; font-size: 14px; }
+  .s3 { bottom: 22%; left: 30%; animation-delay: -2s; font-size: 16px; }
+  @keyframes twinkle {
+    0%, 100% { opacity: .2; transform: scale(.8) rotate(0deg); }
+    50%      { opacity: 1;  transform: scale(1.15) rotate(20deg); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 36px;
+    padding: 44px 48px 38px;
+    width: min(88vw, 420px);
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(220, 150, 180, .25);
+    border: 3px solid #fff;
+  }
+
+  /* オリジナルのくもキャラ */
+  .mascot {
+    width: 150px;
+    height: auto;
+    margin: -96px auto 8px;
+    display: block;
+    animation: bob 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 8px 10px rgba(150, 170, 210, .35));
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .eye { animation: blink 4.5s infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(.1); }
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+  }
+  h1 .dot { color: var(--pink); }
+  .hello {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+  }
+  .note {
+    font-size: .85rem;
+    line-height: 1.8;
+    color: #8a7a8e;
+  }
+  .ribbon {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .ribbon span {
+    width: 12px; height: 12px; border-radius: 50%;
+    display: inline-block;
+    animation: hop 1.4s ease-in-out infinite;
+  }
+  .ribbon span:nth-child(1) { background: var(--pink); }
+  .ribbon span:nth-child(2) { background: var(--yellow); animation-delay: .15s; }
+  .ribbon span:nth-child(3) { background: var(--mint);   animation-delay: .3s; }
+  .ribbon span:nth-child(4) { background: var(--blue);   animation-delay: .45s; }
+  @keyframes hop {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  footer {
+    position: absolute;
+    bottom: 14px;
+    width: 100%;
+    text-align: center;
+    font-size: .75rem;
+    color: #a898aa;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
+  <div class="star s1">✦</div>
+  <div class="star s2">✦</div>
+  <div class="star s3">✦</div>
+
+  <main class="card">
+    <svg class="mascot" viewBox="0 0 200 140" aria-hidden="true">
+      <!-- くものからだ -->
+      <g fill="#ffffff" stroke="#d8e6f7" stroke-width="3">
+        <circle cx="62"  cy="78" r="38"/>
+        <circle cx="100" cy="58" r="46"/>
+        <circle cx="140" cy="78" r="38"/>
+        <rect x="40" y="76" width="122" height="44" rx="22"/>
+      </g>
+      <!-- 線をかくす -->
+      <g fill="#ffffff">
+        <circle cx="62"  cy="80" r="35"/>
+        <circle cx="100" cy="60" r="43"/>
+        <circle cx="140" cy="80" r="35"/>
+        <rect x="43" y="78" width="116" height="39" rx="19"/>
+      </g>
+      <!-- 目 -->
+      <ellipse class="eye" cx="84"  cy="80" rx="5" ry="7" fill="#5a4a5e"/>
+      <ellipse class="eye" cx="118" cy="80" rx="5" ry="7" fill="#5a4a5e"/>
+      <circle cx="86"  cy="77" r="1.8" fill="#fff"/>
+      <circle cx="120" cy="77" r="1.8" fill="#fff"/>
+      <!-- ほっぺ -->
+      <ellipse cx="72"  cy="94" rx="8" ry="5" fill="#ffb8c9" opacity=".8"/>
+      <ellipse cx="130" cy="94" rx="8" ry="5" fill="#ffb8c9" opacity=".8"/>
+      <!-- くち -->
+      <path d="M94 92 Q101 99 108 92" fill="none" stroke="#5a4a5e" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <h1>f<span class="dot">-</span>hy<span class="dot">.</span>net</h1>
+    <p class="hello">ようこそ！</p>
+    <p class="note">
+      のぞきに来てくれてありがとう。
+    </p>
+    <div class="ribbon"><span></span><span></span><span></span><span></span></div>
+  </main>
+
+  <footer>&copy; <span id="y">2026</span> f-hy.net</footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
